@@ -112,8 +112,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --paper: #f7f6f2;
   --black: #101010;
   --margin: 4.1vw;
-  --safe: max(env(safe-area-inset-bottom), 4.5svh);
-  --nav: clamp(16px, min(1.46vw, 2.64svh), 30px);
   font-family: Golos, Arial, sans-serif;
   color: var(--paper);
   background: var(--black);
@@ -145,12 +143,22 @@ button:focus-visible, a:focus-visible {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* This box supplies one screen of reference geometry. Its content overflows
+   into the normal document scroll, with no second scrolling surface. */
+.page-frame {
+  container: page / size;
+  height: 100vh;
+  height: 100svh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
 .cover {
+  --nav: clamp(16px, min(1.46vw, 2.64cqh), 30px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   height: 100vh;
-  height: 100dvh;
+  height: 100cqh;
   min-height: 320px;
   background: #101010;
 }
@@ -181,7 +189,7 @@ header {
   justify-content: space-between;
   height: max(66px, 9.65%);
   font-size: var(--nav);
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--safe-top);
 }
 .brand {
   gap: clamp(10px, .95vw, 24px);
@@ -190,7 +198,7 @@ header {
   font-size: 1.08em;
   min-height: 44px;
 }
-.ligature { display: block; width: clamp(46px, min(4vw, 7.2svh), 90px) }
+.ligature { display: block; width: clamp(46px, min(4vw, 7.2cqh), 90px) }
 .ligature svg { display: block; width: 100%; height: auto }
 .brand path { stroke: var(--yellow); stroke-width: 18; stroke-linejoin: round; transition: fill .2s, stroke .2s }
 .brand svg { overflow: visible }
@@ -224,7 +232,7 @@ header nav { gap: 3.35vw; margin-right: 3vw }
   position: absolute;
   left: var(--margin);
   bottom: 9.3%;
-  font-size: clamp(19px, min(3.36vw, 6.05svh), 110px);
+  font-size: clamp(19px, min(3.36vw, 6.05cqh), 110px);
 }
 .summary h2 {
   display: grid;
@@ -308,23 +316,23 @@ header nav { gap: 3.35vw; margin-right: 3vw }
   .summary .action { font-size: 2.8vw; min-width: 0 }
 
 }
-@media (max-height: 359px) and (orientation: landscape) {
+@container page (max-height: 359px) and (orientation: landscape) {
   .summary { bottom: 4.5% }
   .summary .action { margin-top: .65em; min-height: 36px }
 }
 @media (max-width: 850px) { .brand > span:last-child { display: none } }
 @media (max-aspect-ratio: 6/5) {
-  :root {
+  .cover {
     --margin: max(4vw,16px);
     --nav: clamp(17px, 4.8vw, 23px);
-    --safe: max(3.8svh, calc(env(safe-area-inset-bottom) + 10px));
+    --safe: max(3.8cqh, calc(var(--safe-bottom) + 10px));
   }
   .cover { min-height: 490px; --stacked: 1; background: #0c0c0c }
   header {
-    height: calc(clamp(58px, 8.4dvh, 105px) + env(safe-area-inset-top));
+    height: calc(clamp(58px, 8.4cqh, 105px) + var(--safe-top));
     font-size: var(--nav);
   }
-  .ligature { width: clamp(46px, min(14.5vw,7.3svh), 78px) }
+  .ligature { width: clamp(46px, min(14.5vw,7.3cqh), 78px) }
   .brand { font-size: 1em }
   .brand > span:last-child, header nav, header .contacts { display: none }
   header .menu { display: inline-block; font-weight: 560 }
@@ -332,22 +340,22 @@ header nav { gap: 3.35vw; margin-right: 3vw }
     left: var(--margin);
     right: var(--margin);
     bottom: var(--safe);
-    font-size: clamp(23px, min(10.85vw, 5.85svh), 72px);
+    font-size: clamp(23px, min(10.85vw, 5.85cqh), 72px);
   }
   .summary h2 { grid-template-columns: 619fr 278fr; gap: .36em }
   .summary h2 svg, .summary h2 svg:last-child { width: 100%; height: 1em }
   .summary p {
-    margin-top: clamp(8px,1.37svh,15px);
-    font-size: clamp(16px,min(4.85vw,2.7svh),25px);
+    margin-top: clamp(8px,1.37cqh,15px);
+    font-size: clamp(16px,min(4.85vw,2.7cqh),25px);
     color: #bdbdbd;
     font-weight: 510;
     letter-spacing: -.025em;
   }
   .summary .action {
     width: 100%;
-    margin: clamp(14px,2.35svh,27px) auto 0;
-    font-size: clamp(16px,min(5.35vw,2.82svh),27px);
-    min-height: clamp(48px,6.8svh,74px);
+    margin: clamp(14px,2.35cqh,27px) auto 0;
+    font-size: clamp(16px,min(5.35vw,2.82cqh),27px);
+    min-height: clamp(48px,6.8cqh,74px);
     padding: .6em .42em;
     font-weight: 720;
   }
@@ -368,7 +376,7 @@ header nav { gap: 3.35vw; margin-right: 3vw }
     width: 100%;
     color: var(--yellow);
     text-shadow: 0 1px 4px #000, 0 0 8px #000;
-    font-size: clamp(14px,min(4vw,2.2svh),26px);
+    font-size: clamp(14px,min(4vw,2.2cqh),26px);
     font-weight: 660;
     text-align: center;
     text-transform: uppercase;
@@ -379,7 +387,7 @@ header nav { gap: 3.35vw; margin-right: 3vw }
   [data-mobile="c"] .summary h2 { width: 80%; margin: auto; font-size: .79em }
 }
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 6/5) {
-  .summary { right: auto; width: min(72%, 69vh) }
+  .summary { right: auto; width: min(72%, 69cqh) }
   [data-mobile="c"] .summary { left: 50%; transform: translateX(-50%) }
 }
 dialog {
@@ -448,15 +456,15 @@ body:has(dialog[open]) { overflow: hidden }
   position: relative;
   isolation: isolate;
   min-height: min(100vh,202vw);
-  min-height: min(100dvh,202vw);
+  min-height: min(100cqh,202vw);
   display: flex;
   flex-direction: column;
   color-scheme: light;
   color: #121210;
   background: var(--sheet);
   outline: none;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: max(env(safe-area-inset-bottom), clamp(26px,4.7svh,52px));
+  padding-top: var(--safe-top);
+  padding-bottom: max(var(--safe-bottom), clamp(26px,4.7cqh,52px));
 }
 .paper-edge {
   position: absolute;
@@ -561,8 +569,8 @@ body:has(dialog[open]) { overflow: hidden }
 .education dd { margin: .14em 0 1.15em; color: #deddd9 }
 #panel:has(.education) h2 { font-size: clamp(31px,3.3vw,74px) }
 
-@media (max-height:725px) and (max-width:510px) and (orientation:portrait) {
-  #about { padding-bottom: max(24px, env(safe-area-inset-bottom)) }
+@container page (max-height:725px) and (max-width:510px) and (orientation:portrait) {
+  #about { padding-bottom: max(24px, var(--safe-bottom)) }
   .about-details { margin-top: 16px }
   .about-copy .body { line-height: 1.26; margin-top: .75em }
   .about-copy .body + .body { margin-top: .42em }
@@ -576,30 +584,30 @@ body:has(dialog[open]) { overflow: hidden }
 @media (min-aspect-ratio:6/5), (min-width:700px) and (min-aspect-ratio: 1/1) {
   #about {
     display: grid;
-    grid-template-columns: min(49vw,88dvh) minmax(0,1fr);
+    grid-template-columns: min(49vw,88cqh) minmax(0,1fr);
     padding-bottom: 0;
     align-items: center;
   }
   .about-art {
     align-self: end;
-    height: clamp(41vw,100dvh,73vw);
+    height: clamp(41vw,100cqh,73vw);
     max-height: none;
   }
-  #aboutTitle { font-size: clamp(16px,min(2.12vw,3.35svh),46px) }
+  #aboutTitle { font-size: clamp(16px,min(2.12vw,3.35cqh),46px) }
   .about-details {
-    --span: min(41vw,75svh);
-    margin: max(5svh,22px) 0;
+    --span: min(41vw,75cqh);
+    margin: max(5cqh,22px) 0;
     width: var(--span);
     justify-self: center;
   }
   .lead { font-size: calc(.076 * var(--span)); line-height: 1.04; letter-spacing: -.044em }
-  .about-copy { font-size: clamp(16px,min(1.64vw,2.95svh),46px) }
+  .about-copy { font-size: clamp(16px,min(1.64vw,2.95cqh),46px) }
   .about-copy .body { line-height: 1.36; margin-top: 1.25em; max-width: 24em }
-  .learn { font-size: clamp(16px,min(1.52vw,2.7svh),40px); min-height: 3.42em }
+  .learn { font-size: clamp(16px,min(1.52vw,2.7cqh),40px); min-height: 3.42em }
 }
 @media (min-aspect-ratio:6/5) and (max-height:620px) {
   #about { grid-template-columns: 47vw 1fr }
-  .about-art { height: clamp(40vw,100dvh,62vw) }
+  .about-art { height: clamp(40vw,100cqh,62vw) }
   .about-details { --span: 46vw; margin-block: 20px }
   .about-copy { font-size: clamp(13.5px,1.96vw,18px) }
   .about-copy .body { margin-top: .83em; line-height: 1.27 }
@@ -626,7 +634,7 @@ body:has(dialog[open]) { overflow: hidden }
 .poster p{position:absolute;top:78.5%;left:4.615%;font-size:6.62cqw;line-height:.96;font-weight:650;letter-spacing:-.05em}
 .diploma{width:auto;margin:0 4.615%;border-bottom:none;min-height:3.65em;font-size:clamp(15px,4.38vw,26px)}
 .diploma:focus-visible {outline-color:var(--black);outline-offset:-3px}
-.coaching {padding:clamp(28px,8.5vw,62px) var(--pad) max(34px,env(safe-area-inset-bottom))}
+.coaching {padding:clamp(28px,8.5vw,62px) var(--pad) max(34px,var(--safe-bottom))}
 .coaching h3{margin:0 0 .72em;font-size:clamp(32px,9vw,66px);font-weight:670;letter-spacing:-.054em;line-height:1}
 .questions {border-bottom:1px solid #625f58}
 .questions button {
@@ -638,8 +646,8 @@ body:has(dialog[open]) { overflow: hidden }
 .questions p{font-size:clamp(16px,4.23vw,22px);max-width:39em;line-height:1.36;letter-spacing:-.016em;color:#e3e1dc;text-wrap:pretty;padding:0 0 1.22em}
 .coaching .action{margin-top:1.7em;font-size:clamp(16px,4.48vw,25px);width:100%;min-height:3em}
 @media(max-width:659px){
-  #method{min-height:100svh;display:flex;flex-direction:column}
-  .coaching{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:7vw max(6vw,env(safe-area-inset-bottom))}
+  #method{min-height:100cqh;display:flex;flex-direction:column}
+  .coaching{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:7vw max(6vw,var(--safe-bottom))}
   .coaching h3{margin-bottom:.58em}
   .questions button{min-height:2.82em}
   .coaching .action{margin-top:1.28em}
@@ -656,7 +664,7 @@ body:has(dialog[open]) { overflow: hidden }
   .diploma{margin-inline:var(--pad)}
 }
 @media(min-width:900px),(min-width:700px) and (min-aspect-ratio:1/1) {
-  #method{display:grid;grid-template-columns:49% 51%;min-height:100svh}
+  #method{display:grid;grid-template-columns:49% 51%;min-height:100cqh}
   .experience{padding-block:4vw}
   .coaching{align-self:center;padding:5.5vw}
   .coaching h3{font-size:5.06vw}
@@ -830,13 +838,13 @@ dialog:has(.reviews) #panel {margin:0}
   position:relative;
   outline:none;
   --inset:max(16px,4.615vw);
-  --step:48svh;
+  --step:48cqh;
 }
-#training[data-scroll] {height:calc(100dvh + 4 * var(--step))}
+#training[data-scroll] {height:calc(100cqh + 4 * var(--step))}
 #training[data-scroll] .turntable {position:sticky;top:0}
 .turntable {
-  min-height:100dvh;
-  padding:max(16px,2.9svh,env(safe-area-inset-top)) var(--inset) max(20px,3.8svh,env(safe-area-inset-bottom));
+  min-height:100cqh;
+  padding:max(16px,2.9cqh,var(--safe-top)) var(--inset) max(20px,3.8cqh,var(--safe-bottom));
   display:grid;
   grid-template-areas:"label" "equipment" "tabs" "copy" "book";
   grid-template-rows:auto 1fr auto auto auto;
@@ -847,15 +855,15 @@ dialog:has(.reviews) #panel {margin:0}
 .training-label h2 {font-size:1em;font-weight:625;letter-spacing:-.04em;border-bottom:.17em solid var(--yellow);padding-bottom:.22em}
 .training-label span {font-size:.91em;font-variant-numeric:tabular-nums;color:#68665f;letter-spacing:-.04em}
 .training-label b {color:#101010;font-weight:675}
-.equipment {grid-area:equipment;text-align:center;padding:1.2svh 0 1.65svh}
-.wheel {display:block;position:relative;width:min(100%,45svh);margin:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.equipment {grid-area:equipment;text-align:center;padding:1.2cqh 0 1.65cqh}
+.wheel {display:block;position:relative;width:min(100%,45cqh);margin:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .wheel:focus-visible {outline-color:var(--black);outline-offset:-3px;border-radius:50%}
 .wheel:active {cursor:grabbing}
 .wheel::before {content:"";position:absolute;inset:91% 11% -3% 15%;background:radial-gradient(closest-side,#17120950,transparent);transform:rotate(-3deg)}
 .wheel :is(img,canvas) {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 .goal-tabs {grid-area:tabs;display:flex;justify-content:space-between;align-items:stretch;border-block:1px solid currentColor}
 .goal-tabs button {
-  position:relative;min-height:max(44px,5.75svh);font-size:clamp(13px,3.97vw,23px);
+  position:relative;min-height:max(44px,5.75cqh);font-size:clamp(13px,3.97vw,23px);
   font-weight:550;letter-spacing:-.035em;flex-grow:1;
 }
 .goal-tabs button[aria-selected=true] {background:var(--yellow);font-weight:680}
@@ -864,26 +872,26 @@ dialog:has(.reviews) #panel {margin:0}
 @media(hover:hover) {
   .goal-tabs button:hover:not([aria-selected=true]) {text-decoration:underline;text-underline-offset:.25em}
 }
-.goal-copy {grid-area:copy;display:grid;container-type:inline-size;margin:clamp(21px,3.25svh,56px) 0 clamp(18px,2.9svh,44px)}
+.goal-copy {grid-area:copy;display:grid;container-type:inline-size;margin:clamp(21px,3.25cqh,56px) 0 clamp(18px,2.9cqh,44px)}
 .goal-copy [role=tabpanel] {display:block;grid-area:1/1}
 .goal-copy [hidden] {visibility:hidden;pointer-events:none}
 .goal-copy h3 {
-  display:flex;align-items:center;margin:0;height:min(17cqw,8svh);gap:3.3cqw;
+  display:flex;align-items:center;margin:0;height:min(17cqw,8cqh);gap:3.3cqw;
 }
 .goal-copy h3 span:not(.sr) {width:calc(100% * var(--units) / var(--total));height:100%}
 .goal-copy svg {display:block;width:100%;height:100%;overflow:visible}
 .goal-copy p {font-size:clamp(16px,4.32vw,23px);line-height:1.34;letter-spacing:-.022em;color:#373632;margin-top:1em;text-wrap:pretty;max-width:34em}
 .book-goal {grid-area:book;font-size:clamp(16px,4.8vw,25px);min-height:3em}
-@media(max-height:740px) and (max-width:539px) {
-  .turntable {padding-block:14px max(16px,env(safe-area-inset-bottom))}
-  .wheel {width:min(88%,39svh)}
+@container page (max-height:740px) and (max-width:539px) {
+  .turntable {padding-block:14px max(16px,var(--safe-bottom))}
+  .wheel {width:min(88%,39cqh)}
   .equipment {padding-block:4px 10px}
   .goal-copy {margin:17px 0 13px}
   .goal-copy p {margin-top:.7em;font-size:15px;line-height:1.28}
 }
 @media(min-width:540px) and (max-aspect-ratio:1/1) {
   #training {--inset:9vw}
-  .wheel {width:min(100%,44svh)}
+  .wheel {width:min(100%,44cqh)}
 }
 @media(min-width:700px) and (min-aspect-ratio:1/1), (min-aspect-ratio:6/5) {
   .turntable {
@@ -891,29 +899,29 @@ dialog:has(.reviews) #panel {margin:0}
     grid-template-columns:49% 45%;
     grid-template-rows:auto auto auto auto;
     align-content:center;justify-content:space-between;
-    padding-block:4svh;
+    padding-block:4cqh;
   }
-  .training-label {font-size:clamp(16px,min(1.7vw,3svh),44px)}
-  .wheel {width:min(100%,83svh)}
-  .goal-copy {margin-block:4.7svh 3.8svh}
-  .goal-copy h3 {height:min(40cqw,30svh);flex-direction:column;align-items:start;gap:7%}
+  .training-label {font-size:clamp(16px,min(1.7vw,3cqh),44px)}
+  .wheel {width:min(100%,83cqh)}
+  .goal-copy {margin-block:4.7cqh 3.8cqh}
+  .goal-copy h3 {height:min(40cqw,30cqh);flex-direction:column;align-items:start;gap:7%}
   .goal-copy h3 span:not(.sr) {height:46.5%;width:calc(100% * var(--units) / var(--long))}
-  .goal-copy p {font-size:clamp(16px,min(1.5vw,2.55svh),40px);margin-top:3svh}
-  .goal-tabs button {font-size:clamp(13px,1.62vw,33px);min-height:max(44px,6.6svh)}
-  .book-goal {justify-self:start;margin-top:4.1svh;padding-inline:1.8em;font-size:clamp(16px,min(1.6vw,2.65svh),42px)}
+  .goal-copy p {font-size:clamp(16px,min(1.5vw,2.55cqh),40px);margin-top:3cqh}
+  .goal-tabs button {font-size:clamp(13px,1.62vw,33px);min-height:max(44px,6.6cqh)}
+  .book-goal {justify-self:start;margin-top:4.1cqh;padding-inline:1.8em;font-size:clamp(16px,min(1.6vw,2.65cqh),42px)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:620px) {
   #training {--inset:3.5vw}
   .turntable {padding-block:12px;grid-template-columns:43% 54%}
   .goal-copy {margin-block:15px}
-  .goal-copy h3 {height:min(8vw,14svh);flex-direction:row;gap:3%}
+  .goal-copy h3 {height:min(8vw,14cqh);flex-direction:row;gap:3%}
   .goal-copy h3 span:not(.sr) {height:100%;width:calc(100% * var(--units) / var(--total))}
   .goal-copy p {font-size:clamp(13px,1.9vw,17px);margin-top:12px;line-height:1.24}
   .book-goal {min-height:42px;padding-block:.5em;margin-top:14px;font-size:14px}
   .goal-tabs button {font-size:clamp(12.5px,1.97vw,17px);min-height:38px}
 }
-@media(max-height:600px) and (max-width:539px) and (orientation:portrait) {
-  .wheel {width:34svh}
+@container page (max-height:600px) and (max-width:539px) and (orientation:portrait) {
+  .wheel {width:34cqh}
   .goal-copy p {font-size:14.5px}
 }
 .leave {min-height:42px;font-weight:590;text-decoration:underline;text-underline-offset:.25em;letter-spacing:-.03em;color:var(--black)}
@@ -951,18 +959,18 @@ dialog:has(.reviews) #panel {margin:0}
 }
 /* Clip the transparent corners of the square fallback as it spins. */
 .equipment {overflow:clip;overflow-clip-margin:2px}
-@media(min-height:741px) and (max-width:539px) and (min-aspect-ratio:1/2) {
-  .wheel {width:min(100%,38svh)}
-  .goal-copy {margin-block:2.6svh 2.2svh}
-  .goal-copy p {font-size:clamp(16px,2.1svh,21px)}
+@container page (min-height:741px) and (max-width:539px) and (min-aspect-ratio:1/2) {
+  .wheel {width:min(100%,38cqh)}
+  .goal-copy {margin-block:2.6cqh 2.2cqh}
+  .goal-copy p {font-size:clamp(16px,2.1cqh,21px)}
 }
-@media(min-width:540px) and (max-aspect-ratio:1/1) and (max-height:970px) {
+@container page (min-width:540px) and (max-aspect-ratio:1/1) and (max-height:970px) {
   #training {--inset:6vw}
-  .wheel {width:38svh}
-  .goal-copy p {font-size:clamp(16px,2.2svh,21px)}
-  .book-goal {font-size:clamp(17px,2.45svh,22px)}
+  .wheel {width:38cqh}
+  .goal-copy p {font-size:clamp(16px,2.2cqh,21px)}
+  .book-goal {font-size:clamp(17px,2.45cqh,22px)}
 }
-@media(min-aspect-ratio:2/1) {.wheel {width:min(100%,79svh)}}
+@container page (min-aspect-ratio:2/1) {.wheel {width:min(100%,79cqh)}}
 @media(max-height:600px) and (max-width:355px) {.poses {font-size:12.5px}}
 
 header a.contacts {align-content:center}
@@ -977,7 +985,7 @@ header a.contacts {align-content:center}
   color:var(--black);
   color-scheme:light;
   background:var(--yellow);
-  padding-block:max(24px,4svh) max(16px,3svh);
+  padding-block:max(24px,4cqh) max(16px,3cqh);
 }
 #voices h2 {
   width:fit-content;
@@ -990,7 +998,7 @@ header a.contacts {align-content:center}
 .voices-head {display:flex;justify-content:space-between;align-items:center;gap:12px}
 #voices .voices-head button {font-size:clamp(15px,4.27vw,24px)}
 #voices .pull-quotes {
-  margin:clamp(24px,4.4svh,64px) 0 0;
+  margin:clamp(24px,4.4cqh,64px) 0 0;
   position:relative;
   font-size:clamp(25px,7.61vw,60px);
   font-weight:660;line-height:1.04;letter-spacing:-.05em;
@@ -1057,8 +1065,8 @@ header a.contacts {align-content:center}
 #voices button:focus-visible {outline-color:var(--black)}
 /* The halves share the same type as the portraits. Solid on paper, outline over the photo. */
 .venue {position:relative;overflow-x:clip;background:var(--black);isolation:isolate}
-.entrance {position:relative;overflow:hidden;height:60svh}
-.venue[data-motion]::after {content:"";display:block;height:68svh}
+.entrance {position:relative;overflow:hidden;height:60cqh}
+.venue[data-motion]::after {content:"";display:block;height:68cqh}
 .gym {
   display:block;width:100%;height:100%;
   object-fit:cover;object-position:55% 52%;
@@ -1066,7 +1074,7 @@ header a.contacts {align-content:center}
 }
 .door {display:none}
 .venue[data-motion] .entrance {
-  position:sticky;top:0;height:100dvh;
+  position:sticky;top:0;height:100cqh;
   --seam:7vw;
   --edge:max(16px,4.615vw);
   --open:0;
@@ -1074,7 +1082,7 @@ header a.contacts {align-content:center}
 }
 .venue[data-motion] .gym {
   position:absolute;top:50%;left:50%;
-  width:max(100%,150dvh);height:auto;max-width:none;
+  width:max(100%,150cqh);height:auto;max-width:none;
   transform:translate3d(-50%,-50%,0);
 }
 .venue[data-motion] .door {
@@ -1092,7 +1100,7 @@ header a.contacts {align-content:center}
   content:"";position:absolute;inset-block:0;width:clamp(2px,.23vw,4px);background:var(--yellow);
 }
 .shutter span {
-  position:absolute;top:max(env(safe-area-inset-top),4svh);font-size:clamp(14px,4vw,25px);
+  position:absolute;top:max(var(--safe-top),4cqh);font-size:clamp(14px,4vw,25px);
   font-weight:550;letter-spacing:-.03em;opacity:clamp(0,1 - var(--open) * 7,1);
 }
 .door-left .shutter::after {right:0}
@@ -1105,7 +1113,7 @@ header a.contacts {align-content:center}
 }
 .lettering svg {
   position:absolute;left:50%;top:53%;
-  width:min(80svh,188vw);height:34vw;
+  width:min(80cqh,188vw);height:34vw;
   transform:translate(-50%,-50%) rotate(-90deg);
   overflow:visible;
 }
@@ -1113,38 +1121,48 @@ header a.contacts {align-content:center}
   fill:none;stroke:var(--paper);stroke-linejoin:round;
   vector-effect:non-scaling-stroke;stroke-width:clamp(1px,.18vw,2.4px);
 }
+/* Let the image continue under the retracting controls without resizing
+   the sticky frame, its letters or the scroll distance. */
+@media (pointer:coarse) and (orientation:portrait) {
+  .venue[data-motion] {overflow:clip}
+  .venue[data-motion]::after {height:84cqh}
+  .venue[data-motion] .entrance {overflow:visible}
+  .venue[data-motion] .gym {top:60cqh;width:max(100%,180cqh)}
+  .venue[data-motion] .door {bottom:-20cqh}
+  .lettering svg {top:53cqh}
+}
 .messengers {display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .messengers .action:nth-child(2) {color:var(--yellow);background:var(--black)}
 .messengers .action:nth-child(2)::before {background:var(--yellow)}
 @media(hover:hover) {
   .messengers .action:nth-child(2):hover {color:var(--black)}
 }
-/* The last poster has its own scroll position, including when reached from the menu. */
-#booking {position:relative;background:var(--black)}
+/* The background alone can grow below the links as the toolbar retracts. */
+#booking {position:relative;background:var(--black);min-height:100dvh}
 #booking::before {
-  content:"";position:absolute;inset-inline:0;bottom:calc(100% - 1px);height:min(3.1vw,3svh);
+  content:"";position:absolute;inset-inline:0;bottom:calc(100% - 1px);height:min(3.1vw,3cqh);
   clip-path:polygon(0 100%,100% 0,100% 100%);background:inherit;
 }
 .booking-body {
   display:grid;grid-template-columns:minmax(0,1fr);
   grid-template-areas:"signature" "title" "details" "club" "foot";
-  min-height:100dvh;align-content:space-between;
-  padding-block:max(3.9svh,env(safe-area-inset-top)) max(2svh,env(safe-area-inset-bottom));
-  row-gap:2.6svh;
-  font-size:clamp(16px,min(4.36vw,2.35svh),24px);
+  min-height:100cqh;align-content:space-between;
+  padding-block:max(3.9cqh,var(--safe-top)) max(2cqh,var(--safe-bottom));
+  row-gap:2.6cqh;
+  font-size:clamp(16px,min(4.36vw,2.35cqh),24px);
 }
 .signature {
   grid-area:signature;
   display:flex;align-items:center;gap:.7em;
   font-weight:575;letter-spacing:-.03em;
 }
-.signature svg {display:block;width:clamp(44px,min(14vw,7.5svh),76px)}
+.signature svg {display:block;width:clamp(44px,min(14vw,7.5cqh),76px)}
 #booking-title {grid-area:title;align-self:center;line-height:0}
 #booking-title svg {display:block;overflow:visible;width:100%;height:100%}
-#booking-title>svg {height:min(19vw,10.6svh)}
+#booking-title>svg {height:min(19vw,10.6cqh)}
 .last-line {
   position:relative;display:block;
-  height:min(34.5vw,19.5svh);margin-top:min(2.6vw,1.4svh);
+  height:min(34.5vw,19.5cqh);margin-top:min(2.6vw,1.4cqh);
   color:var(--yellow);
 }
 .last-line svg:first-child path {
@@ -1160,7 +1178,7 @@ header a.contacts {align-content:center}
   font-size:1.24em;line-height:1.23;font-weight:510;
   letter-spacing:-.035em;text-wrap:balance;
 }
-.details .messengers {grid-template-columns:minmax(0,1fr) 26%;margin-top:3.3svh}
+.details .messengers {grid-template-columns:minmax(0,1fr) 26%;margin-top:3.3cqh}
 .details .action {min-height:3.1em;font-size:1.1em;padding-inline:.35em}
 .call {
   display:flex;justify-content:space-between;align-items:center;
@@ -1170,7 +1188,7 @@ header a.contacts {align-content:center}
 .club {
   grid-area:club;display:grid;grid-template-columns:1fr auto;
   align-items:center;gap:.45em .5em;
-  border-top:1px solid #676661;padding-top:3svh;
+  border-top:1px solid #676661;padding-top:3cqh;
 }
 .club h3 {grid-column:1/-1;margin:0;font-size:1.18em;font-weight:600;letter-spacing:-.035em;line-height:1.15}
 .club p {line-height:1.36;color:#d4d3ce;letter-spacing:-.02em}
@@ -1188,55 +1206,55 @@ header a.contacts {align-content:center}
   .call span:first-child {font-size:1.29em}
   .details .action {font-size:1em}
 }
-@media(max-height:740px) and (max-width:699px) {
-  .booking-body {padding-block:max(2.7svh,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom));row-gap:1.4svh}
+@container page (max-height:780px) and (max-width:699px) {
+  .booking-body {padding-block:max(2.7cqh,var(--safe-top)) max(6px,var(--safe-bottom));row-gap:1.4cqh}
   .details p {font-size:1.1em}
-  .details .messengers {margin-top:2.3svh}
+  .details .messengers {margin-top:2.3cqh}
   .details .action {min-height:46px;padding-block:.66em}
   .call {min-height:3em}
-  .club {padding-top:2.4svh;row-gap:.3em}
+  .club {padding-top:2.4cqh;row-gap:.3em}
 }
 @media(min-width:540px) and (max-aspect-ratio:1/1) {
   #voices,.booking-body {--side:9vw}
   .why {height:28vw}
 }
 @media(min-width:700px) and (min-aspect-ratio:1/1), (min-aspect-ratio:6/5) {
-  #voices {padding-block:min(5.5vw,6.5svh) min(3.2vw,4.7svh)}
+  #voices {padding-block:min(5.5vw,6.5cqh) min(3.2vw,4.7cqh)}
   #voices h2 {font-size:max(16px,1.65vw)}
   .why {height:22.6vw;margin:2.8vw 0 2.45vw}
   .venue[data-motion] .entrance {--seam:3.2vw}
-  .shutter span {top:6svh;font-size:max(16px,1.65vw)}
-  .lettering svg {width:86%;height:min(30vw,57svh);top:51%;transform:translate(-50%,-50%)}
+  .shutter span {top:6cqh;font-size:max(16px,1.65vw)}
+  .lettering svg {width:86%;height:min(30vw,57cqh);top:51%;transform:translate(-50%,-50%)}
   .booking-body {
-    --side:4.615vw;padding-block:6svh 4.5svh;
+    --side:4.615vw;padding-block:6cqh 4.5cqh;
     grid-template-columns:54% 39%;justify-content:space-between;
     grid-template-areas:"signature signature" "title details" "club foot";
-    font-size:clamp(16px,min(1.52vw,3svh),36px);
+    font-size:clamp(16px,min(1.52vw,3cqh),36px);
   }
-  .signature svg {width:clamp(44px,min(5vw,8svh),115px)}
-  #booking-title>svg {height:min(11.4vw,15.6svh)}
-  .last-line {height:min(19.8vw,27.4svh);margin-top:min(1.27vw,1.7svh)}
+  .signature svg {width:clamp(44px,min(5vw,8cqh),115px)}
+  #booking-title>svg {height:min(11.4vw,15.6cqh)}
+  .last-line {height:min(19.8vw,27.4cqh);margin-top:min(1.27vw,1.7cqh)}
   .details p {font-size:1.58em;line-height:1.15}
-  .details .messengers {margin-top:5svh;gap:1vw}
+  .details .messengers {margin-top:5cqh;gap:1vw}
   .details .action {font-size:1.15em}
-  .call {margin-top:1.35svh;min-height:3.4em}
+  .call {margin-top:1.35cqh;min-height:3.4em}
   .club {position:relative;border:0;padding:0;grid-template-columns:auto 1fr;column-gap:1.7em}
-  .club::before {content:"";position:absolute;inset-inline-start:0;top:-3.6svh;height:1px;width:calc(100vw - 2 * var(--side));background:#676661}
+  .club::before {content:"";position:absolute;inset-inline-start:0;top:-3.6cqh;height:1px;width:calc(100vw - 2 * var(--side));background:#676661}
   .club br {display:none}
   .club p {font-size:.93em}
   .club a {justify-self:start}
   #booking footer {align-self:end}
 }
 @media(min-aspect-ratio:6/5) and (max-width:910px), (min-aspect-ratio:6/5) and (max-height:510px) {
-  .booking-body {--side:3.2vw;padding-block:4svh max(2svh,env(safe-area-inset-bottom));font-size:clamp(14px,1.95vw,16px);grid-template-columns:49% 45%}
+  .booking-body {--side:3.2vw;padding-block:4cqh max(2cqh,var(--safe-bottom));font-size:clamp(14px,1.95vw,16px);grid-template-columns:49% 45%}
   .signature svg {width:38px}
   .details p {font-size:1.18em}
-  .details .messengers {margin-top:3svh}
+  .details .messengers {margin-top:3cqh}
   .details .action {font-size:1em;min-height:44px;padding:.4em .2em}
   .call {min-height:44px;margin:0}
   .call span:first-child {font-size:1.27em}
   .club {gap:.24em .55em}
-  .club::before {top:-2svh}
+  .club::before {top:-2cqh}
   .club h3 {font-size:1.12em}
   .club br {display:block}
   .club p {font-size:.9em}
@@ -1245,6 +1263,7 @@ header a.contacts {align-content:center}
 </style>
 </head>
 <body>
+<div class="page-frame">
 <main>
 <section id="top" tabindex="-1" class="cover" aria-labelledby="trainerName">
   <header>
@@ -1572,6 +1591,7 @@ header a.contacts {align-content:center}
   </div>
 </section>
 </main>
+</div>
 <dialog aria-labelledby="panelTitle">
   <div class="panel-top">
     <span class="ligature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 188 1160 876" fill="#ffca19" role="img" aria-label="АН в капюшоне">
@@ -1714,7 +1734,35 @@ header a.contacts {align-content:center}
     <button class="zoom" aria-pressed="false">Приблизить</button>
   </div>
 </dialog>
-<script>// Layout expressed in CSS pixels. All variants use the exact same unaltered image.
+<script>// Embedded browsers can resize even the small viewport on every toolbar
+// animation. Keep the document and its scroll animations on one height.
+const pageHeight = (() => {
+  const box = document.querySelector('.page-frame');
+  const main = box.querySelector('main');
+  const touch = matchMedia('(pointer: coarse)');
+  let width, height;
+
+  function measure() {
+    // A turn or an actual window resize still needs a fresh layout.
+    if (width === innerWidth && height && Math.abs(innerHeight - height) < height * .32) return;
+    width = innerWidth;
+    box.style.height = '';
+    height = 0;
+    for (const prop of ['--safe-top', '--safe-bottom']) main.style.removeProperty(prop);
+    if (!touch.matches) return;
+    height = Math.min(box.clientHeight, innerHeight);
+    if (!height) return;
+    box.style.height = height + 'px';
+    const style = getComputedStyle(box);
+    for (const prop of ['--safe-top', '--safe-bottom']) main.style.setProperty(prop, style.getPropertyValue(prop));
+  }
+  measure();
+  addEventListener('resize', measure);
+  touch.addEventListener('change', () => { width = 0; measure() });
+  return () => height || innerHeight;
+})();
+
+// Layout expressed in CSS pixels. All variants use the exact same unaltered image.
 function mobileScene({w,h,top,caption,left,style}) {
   const room = caption - top;
   const full = w - left * 2;
@@ -1763,6 +1811,7 @@ function createTransition() {
   const copy = document.querySelector('.about-copy');
   const emphasis = copy.querySelector('em');
   const cap = t => Math.max(0, Math.min(1, t));
+  const touch = matchMedia('(pointer: coarse)');
   let tall = 462;
   let previous = -1, still, scale, top;
 
@@ -1792,10 +1841,13 @@ function createTransition() {
 
     // The title runs ahead of the hood. Ink and jacket outlines share one SVG group.
     const scroll = distance*h;
-    stage.style.transform = scroll ? 'translate3d(0,' + scroll*.89 + 'px,0)' : '';
+    // On touch, let the native scroll carry more of the portrait and caption.
+    // Large counter-translations make skipped frames look like a reversal.
+    const phone = stacked && touch.matches;
+    stage.style.transform = scroll ? 'translate3d(0,' + scroll*(phone ? .28 : .89) + 'px,0)' : '';
     stage.style.opacity = 1-phase(.51,.845);
-    summary.style.translate = scroll ? '0 ' + scroll*.62 + 'px' : '';
-    surname.setAttribute('transform','translate(0 '+(-scroll*(stacked ? .87 : .44))+')');
+    summary.style.translate = scroll ? '0 ' + scroll*(phone ? .24 : .62) + 'px' : '';
+    surname.setAttribute('transform','translate(0 '+(-scroll*(phone ? .38 : stacked ? .87 : .44))+')');
     const lean = phase(0,.27)*(1-phase(.51,.89));
     const lift = Math.min(w*.104,h*.081,96)*lean;
     const across = phase(0,.17)*(1-phase(.48,.8));
@@ -1847,13 +1899,14 @@ function createMethodTransition() {
   function resize() {
     const rect = poster.getBoundingClientRect();
     const offset = section.getBoundingClientRect().top + scrollY;
-    start = offset - innerHeight;
+    const height = pageHeight();
+    start = offset - height;
     // Include the stroke and let the last pixels clear the bottom of the viewport.
     const bounds = outline.getBoundingClientRect();
-    fillStart = bounds.bottom + scrollY - innerHeight + Math.min(8, bounds.height * .025);
-    span = Math.max(1,Math.min(innerHeight*.89,rect.top + scrollY - offset + rect.height*1.52));
+    fillStart = bounds.bottom + scrollY - height + Math.min(8, bounds.height * .025);
+    span = Math.max(1,Math.min(height*.89,rect.top + scrollY - offset + rect.height*1.52));
     const clearance = offset - scrollY - details.getBoundingClientRect().bottom;
-    lift = Math.min(64,rect.width*.089,innerHeight*.069,Math.max(0,clearance-5));
+    lift = Math.min(64,rect.width*.089,height*.069,Math.max(0,clearance-5));
     last = -1;
   }
   function paint(reduced) {
@@ -1978,7 +2031,8 @@ function createMethodTransition() {
     transition.paint(layout,reduce.matches,distance);
     method.paint(reduce.matches);
     const progress = clamp((distance - .018) / .385);
-    attr(trim,'stroke-dasharray',dashFromCrown(length, intro*(1-smooth(progress))));
+    const dash = dashFromCrown(length, intro*(1-smooth(progress)));
+    if (trim.getAttribute('stroke-dasharray') !== dash) attr(trim,'stroke-dasharray',dash);
   }
 
   // Illustration is revealed from the crown towards both cuffs; never draw across the face.
@@ -2024,6 +2078,10 @@ function createMethodTransition() {
       render(elapsed);
       if (elapsed < duration) return schedule();
       opening = false;
+    }
+    if (x === goalX && y === goalY) {
+      scrollFrame();
+      return;
     }
     const f = 1-Math.exp(-dt/105);
     x += (goalX-x)*f;
@@ -2395,10 +2453,14 @@ function createPlate(canvas, fallback, onReady) {
   texture('grain',1,512,bytes);
   const img=new Image();
   let ready=false,turn=0,tilt=0,nod=0;
+  const touch=matchMedia('(pointer: coarse)');
   function paint(angle,lean,bend=0) {
     turn=angle;tilt=lean;nod=bend;
     if(!ready||gl.isContextLost())return;
-    const size=Math.min(1600,Math.round((canvas.clientWidth||fallback.clientWidth)*Math.max(1.5,devicePixelRatio)*(canvas.parentElement.classList.contains("closeup")?1.7:1)));
+    // Limit fragment work while scrolling. Keep the full resolution in the viewer.
+    const inline=canvas.parentElement.classList.contains('wheel');
+    const ratio=touch.matches && inline ? Math.min(2,devicePixelRatio) : Math.max(1.5,devicePixelRatio);
+    const size=Math.min(1600,Math.round((canvas.clientWidth||fallback.clientWidth)*ratio*(canvas.parentElement.classList.contains('closeup')?1.7:1)));
     if(!size)return;
     if(canvas.width!==size)canvas.width=canvas.height=size;
     gl.viewport(0,0,size,size);
@@ -2480,7 +2542,7 @@ function createPlate(canvas, fallback, onReady) {
     if(drag||!scrollSpan)return;
     const y=scrollY-start;
     const t=limit(y/scrollSpan,0,1)*(steps-1);
-    const entry=limit(-y/innerHeight,0,1);
+    const entry=limit(-y/pageHeight(),0,1);
     // Keep the text in sync with native scrolling in both directions.
     show(Math.round(t));
     const base=arc*t;
@@ -2491,11 +2553,11 @@ function createPlate(canvas, fallback, onReady) {
   }
   function measure() {
     // When the content cannot fit, use ordinary document flow with manual controls.
-    const short=frame.offsetHeight>innerHeight+1;
+    const short=frame.offsetHeight>pageHeight()+1;
     if(!motion.matches&&!short)section.setAttribute('data-scroll','');
     else section.removeAttribute('data-scroll');
     start=section.getBoundingClientRect().top+scrollY;
-    scrollSpan=section.hasAttribute('data-scroll')?Math.max(0,section.offsetHeight-innerHeight):0;
+    scrollSpan=section.hasAttribute('data-scroll')?Math.max(0,section.offsetHeight-frame.offsetHeight):0;
     if(scrollSpan)sync();
     else {
       target=current*arc;
@@ -2575,7 +2637,7 @@ function createPlate(canvas, fallback, onReady) {
     if(!drag||drag.id!==e.pointerId)return;
     const d=drag;
     drag=null;
-    if(e.type==='pointercancel'||!d.mode){sync();return}
+    if(e.type!=='pointerup'||!d.mode){sync();return}
     const momentum=!motion.matches&&e.timeStamp-d.time<80?limit(d.speed*59,-arc*.41,arc*.41):0;
     select(Math.round((target+momentum)/arc));
   }
@@ -2600,11 +2662,11 @@ function createPlate(canvas, fallback, onReady) {
   },{rootMargin:'60% 0px'});
   visibility.observe(section);
   addEventListener('scroll',sync,{passive:true});
-  addEventListener('resize',measure);
+  // A toolbar resize does not change the measured track.
   addEventListener('pageshow',measure);
   motion.addEventListener('change',measure);
   const resize=new ResizeObserver(measure);
-  for(const node of [frame,document.getElementById('about'),document.getElementById('method')])resize.observe(node);
+  for(const node of [document.querySelector('.page-frame'),frame,document.getElementById('about'),document.getElementById('method')])resize.observe(node);
   // Move the existing renderer into the viewer. Keep the underlying selection.
   const orbit=studio.querySelector('.orbit');
   const zoom=studio.querySelector('.zoom');
@@ -2693,25 +2755,49 @@ function createPlate(canvas, fallback, onReady) {
   let frame=0;
   const visible=new Set();
 
+  // WebKit can clamp scrollY against the OLD document bottom just before
+  // expanding the last section. Only undo that exact clamp on a taller view.
+  // Never snap to a section on an ordinary scroll or interrupt a reverse swipe.
+  if (matchMedia('(pointer: coarse)').matches) {
+    const body=booking.querySelector('.booking-body');
+    let height=innerHeight, width=innerWidth, y=scrollY;
+    function rememberPosition() {
+      if (innerWidth===width && innerHeight>height && scrollY<y-1 && innerHeight>pageHeight()) {
+        const oldEnd=booking.offsetTop+Math.max(height,body.offsetHeight);
+        const target=Math.min(y,booking.offsetTop);
+        if (target>scrollY+1 && Math.abs(scrollY+innerHeight-oldEnd)<2) {
+          scrollTo({top:target,behavior:'instant'});
+        }
+      }
+      width=innerWidth;
+      height=innerHeight;
+      y=scrollY;
+    }
+    addEventListener('scroll',rememberPosition,{passive:true});
+    addEventListener('resize',rememberPosition);
+    window.visualViewport?.addEventListener('resize',rememberPosition);
+  }
+
   function paint() {
     frame=0;
     const word=deck.querySelector('figure:not([hidden]) .why').getBoundingClientRect();
-    const ink=reduced.matches?1:limit((innerHeight-word.top)/(word.height+.15*innerHeight));
+    const height=pageHeight();
+    const lineTop=lastLine.getBoundingClientRect().top;
+    const ink=reduced.matches?1:limit((height-word.top)/(word.height+.15*height));
     if(!reduced.matches){
       const hall=venue.getBoundingClientRect();
-      const {width:w,height:h,top}=scene.getBoundingClientRect();
+      const {height:h,top}=scene.getBoundingClientRect();
       const distance=hall.height-h;
-      const open=ease(limit(-hall.top/Math.max(1,distance-.09*h)));
+      const open=ease(limit(-hall.top/Math.max(1,Math.min(distance-.09*h,.64*h))));
       // Keep the aisle centred in the visible part of the photo while the poster rises.
       const scale=1.06+.075*open;
-      const x=-.025*Math.max(w,1.5*h)*scale;
+      const x=-.025*photo.offsetWidth*scale;
       const y=Math.min(h,Math.max(0,-top))*.5;
       photo.style.transform='translate3d(calc(-50% + '+x+'px),calc(-50% + '+y+'px),0) scale('+scale+')';
       scene.style.setProperty('--open',open);
       scene.style.setProperty('--delay',.93*open*(1-open));
     }
-    const lineTop=lastLine.getBoundingClientRect().top;
-    const printed=reduced.matches?1:limit((.96*innerHeight-lineTop)/(.44*innerHeight));
+    const printed=reduced.matches?1:limit((.96*height-lineTop)/(.44*height));
     lastLine.style.setProperty('--printed',ease(printed));
     deck.style.setProperty('--ink',ease(ink));
   }
